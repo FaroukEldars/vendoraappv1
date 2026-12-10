@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:vendoraappv1/core/api_config.dart';
 
 import '../../../../core/services/core_api_service.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -243,7 +244,10 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                   icon: Icons.dns_rounded,
                   iconColor: const Color(0xFF14B8A6),
                   title: 'الخادم المتصل',
-                  subtitle: 'Vendora API (192.168.1.6:5268)',
+                  subtitle: ApiConfig.baseUrl
+                      .replaceAll('https://', '')
+                      .replaceAll('http://', '')
+                      .replaceAll('/api', ''),
                 ),
               ],
             ),
