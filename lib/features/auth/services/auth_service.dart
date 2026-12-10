@@ -2,24 +2,18 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:vendoraappv1/core/api_config.dart';
 
 import '../models/login_response.dart';
 
 class AuthService {
-  final String baseUrl = 'http://192.168.1.6:5268/api';
-
   Future<LoginResponse> login(String email, String password) async {
-    print('--- بدء الاتصال بالسيرفر ---');
-
     try {
       final response = await http.post(
-        Uri.parse('$baseUrl/Auth/login'),
+        Uri.parse('${ApiConfig.baseUrl}/Auth/login'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'email': email, 'password': password}),
       );
-
-      print('--- رد السيرفر: ${response.statusCode} ---');
-      print('--- الـ Body: ${response.body} ---');
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -35,7 +29,6 @@ class AuthService {
         throw Exception(errorData['message'] ?? 'فشل تسجيل الدخول');
       }
     } catch (e) {
-      print('--- حصل إيرور: $e ---');
       throw Exception('مشكلة في الاتصال: $e');
     }
   }

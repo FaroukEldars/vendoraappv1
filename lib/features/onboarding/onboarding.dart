@@ -99,7 +99,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         borderRadius: BorderRadius.circular(999),
                         color: pillBg,
                         border: Border.all(
-                          color: inactiveIndicator.withOpacity(0.3),
+                          color: inactiveIndicator.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
@@ -281,7 +281,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       backgroundColor: brandBlue,
                       foregroundColor: theme.colorScheme.onPrimary,
                       elevation: 4,
-                      shadowColor: brandBlue.withOpacity(0.4),
+                      shadowColor: brandBlue.withValues(alpha: 0.4),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16 * scale),
                       ),
@@ -349,7 +349,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         color: bg,
         boxShadow: [
           BoxShadow(
-            color: shadowColor.withOpacity(0.04),
+            color: shadowColor.withValues(alpha: 0.04),
             blurRadius: 10 * scale,
             offset: Offset(0, 4 * scale),
           ),
@@ -361,7 +361,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Container(
             padding: EdgeInsets.all(8 * scale),
             decoration: BoxDecoration(
-              color: brandBlue.withOpacity(0.1),
+              color: brandBlue.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10 * scale),
             ),
             child: Image.asset(icon, width: 24 * scale, height: 24 * scale),

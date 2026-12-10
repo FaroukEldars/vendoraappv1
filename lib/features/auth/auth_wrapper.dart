@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../roles/admin/pages/admin_dashboard.dart';
 import '../roles/inventory/pages/inventory_dashboard.dart';

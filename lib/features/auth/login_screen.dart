@@ -142,7 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     decoration: InputDecoration(
                       hintText: 'اسم المستخدم أو البريد الإلكتروني',
                       hintStyle: TextStyle(
-                        color: secondaryText.withOpacity(0.5),
+                        color: secondaryText.withValues(alpha: 0.5),
                         fontSize: 14 * scale,
                       ),
                       prefixIcon: Icon(
@@ -183,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     decoration: InputDecoration(
                       hintText: 'كلمة المرور',
                       hintStyle: TextStyle(
-                        color: secondaryText.withOpacity(0.5),
+                        color: secondaryText.withValues(alpha: 0.5),
                         fontSize: 14 * scale,
                       ),
                       prefixIcon: Icon(
@@ -231,21 +231,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       return null;
                     },
                   ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton(
-                      onPressed: () {},
-                      child: Text(
-                        'نسيت كلمة المرور؟',
-                        style: TextStyle(
-                          color: brandBlue,
-                          fontSize: 14 * scale,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 10 * scale),
+
+                  SizedBox(height: 30 * scale),
                   SizedBox(
                     height: 56 * scale,
                     child: ElevatedButton(
@@ -254,7 +241,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         backgroundColor: brandBlue,
                         foregroundColor: theme.colorScheme.onPrimary,
                         elevation: 4,
-                        shadowColor: brandBlue.withOpacity(0.4),
+                        shadowColor: brandBlue.withValues(alpha: 0.4),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16 * scale),
                         ),
@@ -279,14 +266,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 ),
                                 SizedBox(width: 8 * scale),
-                                Icon(
-                                  Icons.arrow_back_rounded,
-                                  size: 22 * scale,
-                                ),
                               ],
                             ),
                     ),
                   ),
+                  SizedBox(height: 45 * scale),
                 ],
               ),
             ),
