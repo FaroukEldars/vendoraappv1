@@ -7,8 +7,6 @@ import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vendoraappv1/core/theme/app_theme.dart';
 
-/// يلفّ أي Widget بنفس إعدادات MaterialApp الموجودة في main.dart
-/// (ثيم + عربي + RTL) عشان التيستات تشوف نفس الشكل الحقيقي.
 Widget wrapApp(Widget child, {GlobalKey<NavigatorState>? navigatorKey}) {
   return MaterialApp(
     navigatorKey: navigatorKey,
