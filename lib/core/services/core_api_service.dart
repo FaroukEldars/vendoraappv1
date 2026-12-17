@@ -47,7 +47,7 @@ class CoreApiService {
   Future<dynamic> delete(String endpoint) async {
     final headers = await _getHeaders();
     final response = await http.delete(
-      Uri.parse('${ApiConfig.baseUrl}$endpoint'), // 👈 استخدمنا ApiConfig
+      Uri.parse('${ApiConfig.baseUrl}$endpoint'),
       headers: headers,
     );
     return _processResponse(response);
